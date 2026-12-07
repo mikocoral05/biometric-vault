@@ -150,6 +150,7 @@ export class BiometricVault {
           },
         })) as PublicKeyCredential;
 
+        if (!assertion) throw new Error('Authentication failed');
         const assertExt = assertion.getClientExtensionResults() as any;
         prfResult = assertExt.prf?.results?.first;
         if (!prfResult)
@@ -215,7 +216,7 @@ export class BiometricVault {
   }
 
   static wipeVault(vaultName: string): void {
-    const prefix = `biometric_vault_${vaultName}_`;
+    const prefix = `biometric_vault_${vaultName}_data_`;
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
